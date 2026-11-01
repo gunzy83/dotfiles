@@ -19,13 +19,13 @@
 {{- $taps := list -}}
 {{- range concat $apps.common.taps $section.taps -}}
 {{- if hasKey . "url" -}}
-    {{- $entry := printf "\"%s\", \"%s\"" .name .url -}}
+    {{- $entry := printf "\"%s\", \"%s\", trusted: true" .name .url -}}
     {{- $taps = append $taps $entry -}}
 {{- else if hasKey . "name" -}}
-    {{- $entry := printf "\"%s\"" .name -}}
+    {{- $entry := printf "\"%s\", nil, trusted: true" .name -}}
     {{- $taps = append $taps $entry -}}
 {{- else -}}
-    {{- $entry := printf "\"%s\"" . -}}
+    {{- $entry := printf "\"%s\", nil, trusted: true" . -}}
     {{- $taps = append $taps $entry -}}
 {{- end -}}
 {{- end -}}

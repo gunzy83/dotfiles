@@ -2,7 +2,7 @@
 
 # Get information about an IP address. When left blank, information about current public IP is returned
 ipinfo() {
-    curl http://ipinfo.io/"$@";
+    curl -s "http://ip-api.com/json/$@" | jq "."
 }
 
 # Generate a password. Length is 20 unless specified.

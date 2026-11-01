@@ -23,7 +23,6 @@ apps:
       - libpq
       - mise
       - nmap
-      - opencode
       - openssh
       - starship
       - terminal-notifier
@@ -55,6 +54,7 @@ apps:
     formulae:
       - jwt-cli
       - mysql@8.4
+      - opencode
       - rustup
       - tink-crypto/tink-tinkey/tinkey
     casks:
@@ -64,17 +64,22 @@ apps:
 
   personal:
     taps:
+      - name: anomalyco/tap
       - name: siderolabs/tap
     formulae:
       - cosign
       - incus
       - ipmitool
+      - opencode-v2
+      - openspec
       - siderolabs/tap/sidero-tools
     casks:
       - 1password
+      - openchamber
       - plex
       - seadrive
       - seafile-client
+      - secretive
       - signal
       - slack
       - spotify
