@@ -1,0 +1,18 @@
+# The agent harness repos (~/agents) are git-repo externals. chezmoi clones
+# them when missing and adopts existing checkouts in place; there is no
+# refreshPeriod, so chezmoi never pulls them. Harness updates happen in each
+# repo's own git workflow.
+# Decision record: docs/adr/0002-agent-harness-via-chezmoi-externals.md
+{{ if not .local.is_work -}}
+["agents/local"]
+    type = "git-repo"
+    url = "git@github.com:gunzy83/agents-local.git"
+
+["agents/autonomous"]
+    type = "git-repo"
+    url = "git@github.com:gunzy83/agents-autonomous.git"
+
+{{ end -}}
+["agents/shared"]
+    type = "git-repo"
+    url = "git@github.com:gunzy83/agents-config.git"
