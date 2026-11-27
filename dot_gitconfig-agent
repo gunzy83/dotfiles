@@ -1,0 +1,7 @@
+# Agent branches: work-in-progress commits on agent/<slug> branches are
+# unsigned, so no 1Password prompt is needed while an agent works there.
+# Before every push the branch is squashed to one commit and signed
+# (git commit -S); anything pushed is signed.
+# Decision record: ADR 0002 in gunzy83/agents-local.
+[commit]
+	gpgsign = false

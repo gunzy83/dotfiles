@@ -61,6 +61,9 @@
     title-focus = color15 color9
     title-blur = color8 color12
 
+[includeIf "onbranch:agent/**"]
+    path = ~/.gitconfig-agent
+
 [includeIf "hasconfig:remote.*.url:git@github.com:recursive-cloud/**"]
     path = ~/.gitconfig-recursive-cloud
 {{ if .local.is_work -}}
