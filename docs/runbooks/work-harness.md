@@ -237,7 +237,7 @@ Model IDs come from the v1 backup. Never record them in this runbook, dotfiles o
 
 ### 5.4 Map the tiers and remove Linear wording
 
-The eight shared subagents are symlinks, so their model fields cannot change per machine. The `agents.<name>.model` entries from section 5.3 map the `-local` and `-pro` tiers onto Bedrock models. Keep the tier names. The `-local` agents point at a cheaper Bedrock model. The `-pro` agents point at a stronger one. The operator picks the two IDs from the v1 backup.
+The eight shared subagents are symlinks and carry no model; each environment sets their models in its own `opencode.jsonc`. The `agents.<name>.model` entries from section 5.3 map the `-local` and `-pro` tiers onto Bedrock models. Keep the tier names. The `-local` agents point at a cheaper Bedrock model. The `-pro` agents point at a stronger one. The operator picks the two IDs from the v1 backup.
 
 Edit the two real agent files:
 
@@ -292,7 +292,11 @@ agents/architect.md # work copy removes the Linear workflow
 agents/assistant.md # work copy uses plan files instead of Linear
 # Add the next line only if section 5.5 dropped Magic Context.
 opencode.jsonc#plugins:@cortexkit/opencode-magic-context # no Bedrock model for the historian
+# Add the next line only if the work OpenChamber plugin path differs from local's.
+opencode.jsonc#plugins:/Users/rossco/.config/openchamber/plugins/openchamber # local plugin path; work loads its own
 ```
+
+Local loads the OpenChamber plugin by absolute path, and the script compares path plugins by the full string. If the work `plugins` entry for OpenChamber uses a different path, declare local's path as above and the work path as a second `plugins:` entry.
 
 Add another entry only when another work file or key intentionally differs.
 
@@ -468,11 +472,11 @@ for pid in $(lsof -ti :4199); do case "$(ps -p "$pid" -o comm=)" in *opencode) k
 
 The server inherits the two variables, so it loads the work config. `debug agents --server` queries that server instead of the background service.
 
-Check: two lines appear, `coder-local` and `coder-pro`, each with the Bedrock provider and a Bedrock model ID. `lsof -i :4199` prints nothing. Work cannot authenticate the linked frontmatter models, so the override must appear here.
+Check: two lines appear, `coder-local` and `coder-pro`, each with the Bedrock provider and a Bedrock model ID. `lsof -i :4199` prints nothing.
 
 If it fails: read `$HOME/.cache/agents-align/opencode-smoke.log`. If it does not show `server listening`, the port is busy or the config did not load. Change `4199` everywhere it appears and repeat.
 
-If a line shows an `omlx` or `opencode-go` model, the `agents.<name>.model` entry is missing or misspelled in `$WORK/opencode.jsonc`. Add it from section 5.3 and repeat. If the server process remains, `lsof -ti :4199` names it. Kill that PID.
+If a line shows an `omlx` or `opencode-go` model, `~/agents/shared` predates the model-neutral subagents: run `git -C ~/agents/shared pull` and repeat. If a subagent shows no model, its `agents.<name>.model` entry is missing or misspelled in `$WORK/opencode.jsonc`. Add it from section 5.3 and repeat. If the server process remains, `lsof -ti :4199` names it. Kill that PID.
 
 Do not start OpenChamber yet.
 
