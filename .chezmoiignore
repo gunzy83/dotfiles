@@ -12,8 +12,16 @@ Library/Application Support
 .fonts/**
 {{ end }}
 {{ if .local.is_work }}
-.config/opencode
+# Permanent: the home harness repos never land on a work machine.
 agents/local
 agents/autonomous
+# Phase 1 holds, removed by the Phase 2 commit after the manual flip in
+# docs/runbooks/work-harness.md.
+.config/opencode
+.config/cortexkit
 agents/AGENTS.md
+{{ end }}
+{{ if not .local.is_work }}
+# ~/.config/cortexkit is a real directory outside any repo on home machines.
+.config/cortexkit
 {{ end }}

@@ -2,7 +2,15 @@
 # them when missing and adopts existing checkouts in place; there is no
 # refreshPeriod, so chezmoi never pulls them. Harness updates happen in each
 # repo's own git workflow.
+# Home machines get local, autonomous and shared; work machines get work and
+# shared. The work repo URL carries the EMU account name, read from 1Password.
 # Decision record: docs/adr/0002-agent-harness-via-chezmoi-externals.md
+{{ if .local.is_work -}}
+["agents/work"]
+    type = "git-repo"
+    url = "git@github.com:{{ onepasswordRead "op://Private/gitconfig-work/agents-work-account" "my.1password.com" }}/agents-work.git"
+
+{{ end -}}
 {{ if not .local.is_work -}}
 ["agents/local"]
     type = "git-repo"

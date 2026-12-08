@@ -1,0 +1,45 @@
+# ~/agents
+{{ if .local.is_work -}}
+Work agent harness: two repos, worked on together from here.
+Sensitivity: confidential
+{{- else -}}
+Home agent harness and orchestrator config: three repos, worked on together from here.
+Sensitivity: private
+{{- end }}
+
+## Layout
+- `shared/` (gunzy83/agents-config) — agents, skills, commands, bin shared by every environment; must stay safe to use at work.
+{{ if .local.is_work -}}
+- `work/` (agents-work, under the EMU account) — the work OpenChamber setup. `~/.config/opencode` is a symlink to `work/config/opencode`, `~/.config/cortexkit` to `work/config/cortexkit`.
+{{- else -}}
+- `local/` (gunzy83/agents-local) — the interactive OpenChamber setup. `~/.config/opencode` is a symlink to `local/config/opencode`.
+- `autonomous/` (gunzy83/agents-autonomous) — paseo + nono environment with its own XDG dirs and GitHub App access.
+{{- end }}
+- This file is rendered by chezmoi from `agents/AGENTS.md.tmpl` in dotfiles; edit it there.
+
+## Conventions
+- One commit per repo; Conventional Commits. A change spanning repos lists the repo for each task.
+{{ if .local.is_work -}}
+- `work` mirrors the home `local` setup. Patterns settle in `local` first; `work` follows, and the weekly alignment check reports drift.
+{{- else -}}
+- Prefer Repeat Until Good over DRY: duplicate between `local` and `autonomous` first, move to `shared` once a pattern has settled.
+{{- end }}
+- Environment-specific choices (providers, permissions, sandbox, MCP servers) never go in `shared`.
+- Repos link into `shared` with relative symlinks (`../../../shared/<dir>`); keep the {{ if not .local.is_work }}three {{ end }}checkouts side by side.
+
+## Tracker
+{{ if .local.is_work -}}
+- No issue tracker here. Harness changes start in `local` at home; the weekly alignment schedule writes drift proposals as `.plans/*.md` in `work`.
+- The assistant delivers them with the operator present.
+{{- else -}}
+- Issues live in the Linear project `Agent harness` (team REC). Its description maps each kind of change to its repo; `/retro` in the autonomous setup files harness findings there.
+- The local assistant delivers them with the operator present; autonomous managers never run against these repos.
+{{- end }}
+
+## Rules
+- Never commit secrets: OpenCode `service.json` holds the service password and is gitignored in each repo; credentials live in 1Password / Keychain / OpenCode auth.
+{{- if .local.is_work }}
+- Never commit company names, account names, endpoints or account IDs to `work`, `shared` or dotfiles; they come from 1Password or work-local chezmoi data.
+- No Linear, Capacities, personal providers or GitHub App config in `work`.
+{{- end }}
+- Dotfiles (chezmoi) checks these repos out as externals; never re-add them by hand to ~/.local/share/chezmoi.
