@@ -1,5 +1,4 @@
 # dotfiles: chezmoi source for the operator's Mac
-Sensitivity: private
 
 - This repo is the source. Targets (`~/.gitconfig`, `~/.zshrc`, ...) are rendered by `chezmoi apply`; never edit a rendered target directly.
 - Templates read secrets from 1Password (`onepasswordRead`). `chezmoi diff` and `chezmoi apply` open a 1Password authorization: run them with the operator at the machine. Unattended runs fail with an authorization timeout after about a minute.
